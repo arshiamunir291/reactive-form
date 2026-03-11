@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Prefernces } from './prefernces';
+import { Prefernces } from './preferences';
 
 describe('Prefernces', () => {
   let component: Prefernces;

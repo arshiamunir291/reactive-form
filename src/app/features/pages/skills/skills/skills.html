@@ -1,1 +1,16 @@
-<p>skills works!</p>
+<label>Enter Skill</label>
+<input #skillInput type="text">
+<button type="button" (click)="formService.addSkill(skillInput.value)">Add Skill</button>
+<div [formGroup]="formService.applicationForm">
+    <div formGroupName="skills">
+        @for (skill of skills.controls | keyvalue; track skill.key) {
+            <label><input type="checkbox" [formControlName]="skill.key">{{ skill.key}}</label>
+        }
+        @empty {
+            <p>No skill added yet</p>
+        }
+    </div>
+</div>
+<br>
+<button routerLink="/apply/experience">Back</button>
+<button routerLink="/apply/social-links">Next</button>

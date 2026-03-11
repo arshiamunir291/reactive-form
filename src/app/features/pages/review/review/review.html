@@ -1,1 +1,8 @@
-<p>review works!</p>
+<h2>Review Application</h2>
+@if (formService.applicationForm) {
+    <pre>
+        {{formService.applicationForm.getRawValue() | json}}
+    </pre>
+}
+<button routerLink="/apply/preferences">Back</button>
+<button (click)="submit()">Submit Application</button>

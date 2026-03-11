@@ -1,1 +1,42 @@
-<p>education works!</p>
+<div [formGroup]="formService.applicationForm">
+    <h3 class="mb-4">Education</h3>
+    <div formArrayName="education">
+        @for (edu of education.controls; track $index;let i=$index) {
+        <div class="card mb-3">
+            <div class="card-body" [formGroupName]="i">
+                <div class="row">
+                    <div class="col-12">
+                        <h4>Education {{ i+1}}</h4>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Degree</label>
+                        <input type="text" formControlName="degree" class="form-control">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Institue</label>
+                        <input type="text" formControlName="institute" class="form-control">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Start Year</label>
+                        <input type="text" formControlName="startYear" class="form-control">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">End Year</label>
+                        <input type="text" formControlName="endYear" class="form-control">
+                    </div>
+                </div>
+                <button type="button" (click)="formService.removeEducation(i)" class="btn btn-danger mt-3">Remove</button>
+            </div>
+        </div>
+        }
+        @empty {
+        <p class="text-bold">No education added yet</p>
+        }
+    </div>
+    <button type="button" (click)="formService.addEducation()" class="btn btn-secondary">Add Education</button>
+    <div class="d-flex justify-content-end mt-3">
+        <button routerLink="/apply/personal-info" class="btn btn-outline-secondary mx-2">Back</button>
+        <button routerLink="/apply/experience" class="btn btn-primary">Next</button>
+    </div>
+</div>
+

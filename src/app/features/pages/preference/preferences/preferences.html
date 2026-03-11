@@ -1,0 +1,15 @@
+<div [formGroup]="formService.applicationForm">
+    <div formGroupName="preferences">
+        <div formGroupName="jobType">
+            <label><input type="checkbox" formControlName="onsite">Onsite</label>
+            <label><input type="checkbox" formControlName="online">Online</label>
+            <label><input type="checkbox" formControlName="hybrid">Hybrid</label>
+        </div>
+        <label>Expected Salary</label>
+        <input type="text" formControlName="expectedSalary">
+        <label><input type="checkbox" formControlName="relocation">Willing to Relocate</label>
+    </div>
+</div>
+<br>
+<button routerLink="/apply/social-links">Back</button>
+<button routerLink="/apply/review">Next</button>

@@ -1,1 +1,28 @@
-<p>experience works!</p>
+<div [formGroup]="formService.applicationForm">
+    <h3 class="mn-4">Experience</h3>
+    <div formArrayName="experience">
+        @for (ex of experience.controls; track $index;let i=$index) {
+            div.
+            <div [formGroupName]="i">
+                <h4>Experience {{i+1}}</h4>
+                <label>Company</label>
+                <input type="text" formControlName="company">
+                <label>Position</label>
+                <input type="text" formControlName="position">
+                <label>Start Date</label>
+                <input type="text" formControlName="startDate">
+                <label>EndDate</label>
+                <input type="text" formControlName="endDate">
+                <label><input type="checkbox" formControlName="currentlyWorking">Currently Working</label>
+                <button type="button" (click)="formService.removeExperience(i)">Remove</button>
+            </div>
+        }
+        @empty {
+            <p>No Experience added yet</p>
+        }
+    </div>
+</div>
+<button type="button" (click)="formService.addExperience()">Add Experience</button>
+<br>
+<button routerLink="/apply/education">Back</button>
+<button routerLink="/apply/skills">Next</button>

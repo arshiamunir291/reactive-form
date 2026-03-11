@@ -1,1 +1,19 @@
-<p>social-links works!</p>
+<label>Enter Social Links</label>
+<input type="text" #platForm>
+<button type="button" (click)="formService.addSocialLinks(platForm.value)">Add Social Link</button>
+<div [formGroup]="formService.applicationForm">
+    <div formGroupName="socialLinks">
+        @for (link of socialLinks.controls |keyvalue; track link.key) {
+            <div>
+                <label>{{ link.key}}</label>
+                <input type="text" [formControlName]="link.key">
+            </div>
+        }
+        @empty {
+            <p>No Link added yet</p>
+        }
+    </div>
+</div>
+<br>
+<button routerLink="/apply/skills">Back</button>
+<button routerLink="/apply/preferences">Next</button>
